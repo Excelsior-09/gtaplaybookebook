@@ -1,0 +1,34 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+---
+
+<LegalLayout
+  title={`Refund Policy | ${SITE_CONFIG.BRAND_NAME}`}
+  description={`Refund Policy information for ${SITE_CONFIG.PRODUCT_NAME}.`}
+  path="/refund-policy"
+  heading="Refund Policy"
+>
+  <p>
+    <strong>{SITE_CONFIG.PRODUCT_NAME}</strong> is a digital PDF ebook delivered
+    immediately after purchase through Gumroad.
+  </p>
+
+  <h2>1. Policy Status (Confirm Before Launch)</h2>
+  <p>
+    <strong>{SITE_CONFIG.LEGAL_REFUND_POLICY_NOTE}</strong>
+  </p>
+  <p>
+    Before launching paid traffic, ensure this section matches the exact refund
+    terms configured in your Gumroad product settings.
+  </p>
+
+  <h2>2. Download or Checkout Issues</h2>
+  <p>
+    If you experience a technical issue with your checkout or digital PDF
+    download, please refer to your Gumroad purchase receipt and Gumroad&apos;s
+    support options, or contact us at{" "}
+    <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>{" "}
+    with your receipt details.
+  </p>
+</LegalLayout>

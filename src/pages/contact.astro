@@ -1,0 +1,34 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+---
+
+<LegalLayout
+  title={`Contact | ${SITE_CONFIG.BRAND_NAME}`}
+  description={`Contact ${SITE_CONFIG.BRAND_NAME} regarding ${SITE_CONFIG.PRODUCT_NAME}.`}
+  path="/contact"
+  heading="Contact"
+>
+  <p>
+    For questions about <strong>{SITE_CONFIG.PRODUCT_NAME}</strong>, legal
+    inquiries, or general support, please reach out using the details below.
+  </p>
+
+  <h2>Direct Contact</h2>
+  <ul>
+    <li>
+      <strong>Email:</strong>{" "}
+      <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>
+    </li>
+    <li><strong>Brand:</strong> {SITE_CONFIG.BRAND_NAME}</li>
+    <li><strong>Operator / Legal Entity:</strong> {SITE_CONFIG.LEGAL_ENTITY_NAME}</li>
+    <li><strong>Business Address:</strong> {SITE_CONFIG.LEGAL_BUSINESS_ADDRESS}</li>
+  </ul>
+
+  <h2>Purchase &amp; Download Support</h2>
+  <p>
+    Because checkout and digital PDF delivery are handled by Gumroad, please
+    include your Gumroad purchase receipt if you are contacting us regarding a
+    download issue, or use the support options included in your Gumroad receipt.
+  </p>
+</LegalLayout>

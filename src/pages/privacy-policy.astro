@@ -1,0 +1,55 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+---
+
+<LegalLayout
+  title={`Privacy Policy | ${SITE_CONFIG.BRAND_NAME}`}
+  description={`Privacy Policy for ${SITE_CONFIG.BRAND_NAME} and ${SITE_CONFIG.PRODUCT_NAME}.`}
+  path="/privacy-policy"
+  heading="Privacy Policy"
+>
+  <p>
+    This Privacy Policy explains how <strong>{SITE_CONFIG.BRAND_NAME}</strong>{" "}
+    (operated by <strong>{SITE_CONFIG.LEGAL_ENTITY_NAME}</strong>) handles
+    information when you visit this website.
+  </p>
+
+  <h2>1. Information We Collect</h2>
+  <p>
+    This storefront does not collect credit card numbers, billing addresses, or
+    payment credentials directly. All purchases and digital PDF deliveries are
+    processed by <strong>Gumroad</strong> under Gumroad&apos;s own privacy policy
+    and terms.
+  </p>
+  <p>
+    If you contact us directly via email at{" "}
+    <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>,
+    we receive the email address and message content you choose to send.
+  </p>
+
+  <h2>2. Analytics &amp; Advertising Pixels</h2>
+  <p>
+    When analytics or advertising tools (such as Meta Pixel or Google Analytics 4)
+    are enabled by the site owner, they are only activated after you grant
+    consent through the site&apos;s preference banner. You may decline tracking at
+    any time.
+  </p>
+
+  <h2>3. Data Retention &amp; Your Rights</h2>
+  <p>
+    You may request access to, correction of, or deletion of personal
+    correspondence sent to us by emailing{" "}
+    <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>.
+  </p>
+
+  <h2>4. Business &amp; Contact Details</h2>
+  <ul>
+    <li><strong>Operator / Legal Entity:</strong> {SITE_CONFIG.LEGAL_ENTITY_NAME}</li>
+    <li><strong>Business Address:</strong> {SITE_CONFIG.LEGAL_BUSINESS_ADDRESS}</li>
+    <li>
+      <strong>Contact Email:</strong>{" "}
+      <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>
+    </li>
+  </ul>
+</LegalLayout>

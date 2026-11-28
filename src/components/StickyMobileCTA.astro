@@ -1,0 +1,64 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import PurchaseButton from "./PurchaseButton.astro";
+---
+
+<div
+  id="sticky-mobile-cta"
+  aria-label="Quick purchase bar"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-40 translate-y-full border-t border-border bg-navy/95 px-4 py-3 backdrop-blur-md transition-transform duration-200 shadow-2xl"
+>
+  <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p class="truncate text-xs font-extrabold uppercase tracking-wide text-offwhite">
+        {SITE_CONFIG.PRODUCT_NAME}
+      </p>
+      <p class="text-xs font-bold text-gold">
+        {SITE_CONFIG.PRODUCT_PRICE_DISPLAY} · Digital PDF
+      </p>
+    </div>
+    <PurchaseButton label="GET PLAYBOOK" size="sm" className="shrink-0" />
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var bar = document.getElementById("sticky-mobile-cta");
+    var hero = document.querySelector("section[aria-labelledby='hero-heading']");
+    var finalCta = document.getElementById("final-cta");
+    var footer = document.querySelector("footer");
+    if (!bar || !hero) return;
+
+    var heroPassed = false;
+    var bottomVisible = false;
+
+    function updateBar() {
+      var show = heroPassed && !bottomVisible;
+      bar.classList.toggle("translate-y-full", !show);
+      bar.classList.toggle("translate-y-0", show);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var heroObs = new IntersectionObserver(
+        function (entries) {
+          heroPassed = !entries[0].isIntersecting;
+          updateBar();
+        },
+        { threshold: 0.1 }
+      );
+      heroObs.observe(hero);
+
+      var bottomObs = new IntersectionObserver(
+        function (entries) {
+          bottomVisible = entries.some(function (e) {
+            return e.isIntersecting;
+          });
+          updateBar();
+        },
+        { threshold: 0.05 }
+      );
+      if (finalCta) bottomObs.observe(finalCta);
+      if (footer) bottomObs.observe(footer);
+    }
+  })();
+</script>

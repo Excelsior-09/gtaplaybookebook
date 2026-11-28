@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update with your production domain once CANONICAL_SITE_URL is configured
+# Sitemap: https://your-domain.com/sitemap.xml

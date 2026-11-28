@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
+import Header from "../components/Header.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ProductIntroduction from "../components/ProductIntroduction.astro";
+import BusinessModels from "../components/BusinessModels.astro";
+import EbookPreview from "../components/EbookPreview.astro";
+import AudienceSection from "../components/AudienceSection.astro";
+import ExecutionRoadmap from "../components/ExecutionRoadmap.astro";
+import ProductOffer from "../components/ProductOffer.astro";
+import WhyPlaybook from "../components/WhyPlaybook.astro";
+import FAQ from "../components/FAQ.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import Footer from "../components/Footer.astro";
+import StickyMobileCTA from "../components/StickyMobileCTA.astro";
+import { buildProductJsonLd, buildFaqJsonLd } from "../utils/seo";
+
+const title = "GTA 6 Money Playbook | 7 Gaming Business Models";
+const description =
+  "Explore 7 gaming creator business models with THE GTA 6 MONEY PLAYBOOK. Discover content creation, digital products, affiliate marketing and a practical 30-day execution framework.";
+const jsonLd = [buildProductJsonLd(), buildFaqJsonLd()];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  jsonLd={jsonLd}
+  isProductPage={true}
+>
+  <AnnouncementBar />
+  <Header />
+  <main id="main-content" class="flex-1">
+    <HeroSection />
+    <ProductIntroduction />
+    <BusinessModels />
+    <EbookPreview />
+    <AudienceSection />
+    <ExecutionRoadmap />
+    <ProductOffer />
+    <WhyPlaybook />
+    <FAQ />
+    <FinalCTA />
+  </main>
+  <Footer />
+  <StickyMobileCTA />
+</BaseLayout>

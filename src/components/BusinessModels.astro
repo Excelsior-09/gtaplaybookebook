@@ -1,0 +1,143 @@
+---
+import { BUSINESS_MODELS } from "../data/storefront";
+import {
+  Video,
+  GraduationCap,
+  ShieldAlert,
+  Package,
+  Link2,
+  Briefcase,
+  Users,
+} from "lucide-astro";
+
+const accentBorderMap = {
+  cyan: "border-t-cyan",
+  gold: "border-t-gold",
+  pink: "border-t-pink",
+  sunset: "border-t-sunset",
+} as const;
+
+const accentTextMap = {
+  cyan: "text-cyan",
+  gold: "text-gold",
+  pink: "text-pink",
+  sunset: "text-sunset",
+} as const;
+---
+
+<section
+  id="business-models"
+  aria-labelledby="models-heading"
+  class="section-ocean border-b border-border/60 py-14 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-3xl text-center space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-cyan">
+        SEVEN BUSINESS MODELS INSIDE ONE EBOOK
+      </p>
+      <h2
+        id="models-heading"
+        class="text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl"
+      >
+        SEVEN WAYS TO EXPLORE THE GAMING CREATOR ECONOMY.
+      </h2>
+      <p class="text-base sm:text-lg leading-relaxed text-coolgray">
+        You do not need to pursue every opportunity. Understand the models, identify
+        your strengths and choose where to start.
+      </p>
+    </div>
+
+    <!-- Prominent Visual Overview (img03) -->
+    <div class="mx-auto mt-10 max-w-5xl">
+      <div class="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-xl">
+        <picture>
+          <source
+            media="(max-width: 640px)"
+            srcset="/assets/img03-720.webp"
+            type="image/webp"
+          />
+          <img
+            src="/assets/img03-1280.webp"
+            alt="Visual diagram of the seven gaming creator economy business models covered in THE GTA 6 MONEY PLAYBOOK"
+            width="1280"
+            height="714"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto rounded-xl object-contain"
+          />
+        </picture>
+      </div>
+    </div>
+
+    <!-- 7 Business Models Grid -->
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        BUSINESS_MODELS.map((model, index) => (
+          <article
+            class:list={[
+              "editorial-card rounded-2xl border-t-2 p-6 flex flex-col justify-between",
+              accentBorderMap[model.accent],
+              index === 6 ? "sm:col-span-2 lg:col-span-1" : "",
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  class:list={[
+                    "text-xs font-bold uppercase tracking-widest",
+                    accentTextMap[model.accent],
+                  ]}
+                >
+                  {model.code}
+                </span>
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-navy">
+                  {model.icon === "video" && (
+                    <Video class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "graduation" && (
+                    <GraduationCap class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "shield" && (
+                    <ShieldAlert class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "package" && (
+                    <Package class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "link" && (
+                    <Link2 class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "briefcase" && (
+                    <Briefcase class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                  {model.icon === "users" && (
+                    <Users class:list={["h-5 w-5", accentTextMap[model.accent]]} aria-hidden="true" />
+                  )}
+                </div>
+              </div>
+
+              <h3 class="mt-4 text-lg font-extrabold leading-snug text-offwhite">
+                {model.title}
+              </h3>
+
+              <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-coolgray">
+                {model.description}
+              </p>
+            </div>
+
+            {model.note && (
+              <p class="mt-4 rounded-lg border border-gold/25 bg-navy/80 px-3 py-2 text-xs leading-relaxed text-gold">
+                {model.note}
+              </p>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-center text-sm text-coolgray">
+      All seven business models are structured as educational chapters inside one
+      complete downloadable PDF ebook.
+    </p>
+  </div>
+</section>

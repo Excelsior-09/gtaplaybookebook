@@ -1,0 +1,45 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+---
+
+<LegalLayout
+  title={`Disclaimer | ${SITE_CONFIG.BRAND_NAME}`}
+  description={`Non-affiliation and educational disclaimers for ${SITE_CONFIG.BRAND_NAME} and ${SITE_CONFIG.PRODUCT_NAME}.`}
+  path="/disclaimer"
+  heading="Disclaimer"
+>
+  <h2>1. Non-Affiliation Disclaimer</h2>
+  <p>
+    <strong>{SITE_CONFIG.BRAND_NAME}</strong> and{" "}
+    <strong>{SITE_CONFIG.PRODUCT_NAME}</strong> are independent educational
+    publications and are not affiliated with, endorsed by, sponsored by, or
+    officially connected to Rockstar Games, Take-Two Interactive, or any of their
+    subsidiaries or associated companies. All trademarks, game titles, and
+    brand names belong to their respective owners.
+  </p>
+
+  <h2>2. Educational Purpose Only</h2>
+  <p>
+    All content in <strong>{SITE_CONFIG.PRODUCT_NAME}</strong> and on this
+    website is provided strictly for educational and informational purposes. It
+    does not constitute legal, financial, tax, security, or professional business
+    advice. You should consult qualified professionals before making legal,
+    financial, or business decisions.
+  </p>
+
+  <h2>3. No Earnings or Results Guarantee</h2>
+  <p>
+    This ebook does not teach or promise a way to earn money inside GTA 6, nor
+    does it guarantee any income, revenue, audience growth, or business success.
+    Individual outcomes depend on personal skill, effort, execution, market
+    demand, platform rules, and external factors beyond our control.
+  </p>
+
+  <h2>4. Security Research Notice</h2>
+  <p>
+    Any discussion of security research or vulnerability discovery is strictly
+    educational and emphasizes authorized, ethical, and legally compliant
+    research practices only.
+  </p>
+</LegalLayout>

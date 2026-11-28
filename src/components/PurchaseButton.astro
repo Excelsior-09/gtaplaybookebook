@@ -1,0 +1,43 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import { ArrowUpRight } from "lucide-astro";
+
+interface Props {
+  label?: string;
+  size?: "sm" | "md" | "lg";
+  fullWidth?: boolean;
+  className?: string;
+  ariaLabel?: string;
+}
+
+const {
+  label = "GET THE PLAYBOOK",
+  size = "lg",
+  fullWidth = false,
+  className = "",
+  ariaLabel,
+} = Astro.props;
+
+const sizeClasses = {
+  sm: "px-4 py-2 text-sm min-h-[40px]",
+  md: "px-5 py-3 text-sm sm:text-base min-h-[46px]",
+  lg: "px-6 py-3.5 sm:px-7 sm:py-4 text-base min-h-[52px]",
+}[size];
+---
+
+<a
+  href={SITE_CONFIG.GUMROAD_CHECKOUT_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-checkout-cta="true"
+  aria-label={ariaLabel ?? `${label} — ${SITE_CONFIG.PRODUCT_NAME} on Gumroad`}
+  class:list={[
+    "btn-primary inline-flex items-center justify-center gap-2 rounded-xl tracking-wide uppercase",
+    sizeClasses,
+    fullWidth ? "w-full" : "",
+    className,
+  ]}
+>
+  <span>{label}</span>
+  <ArrowUpRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+</a>

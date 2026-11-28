@@ -1,0 +1,50 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { SITE_CONFIG } from "../config/site";
+---
+
+<LegalLayout
+  title={`Terms of Use | ${SITE_CONFIG.BRAND_NAME}`}
+  description={`Terms of Use for ${SITE_CONFIG.BRAND_NAME} and ${SITE_CONFIG.PRODUCT_NAME}.`}
+  path="/terms-of-use"
+  heading="Terms of Use"
+>
+  <p>
+    By accessing this website, you agree to these Terms of Use. If you do not
+    agree with these terms, please discontinue use of this site.
+  </p>
+
+  <h2>1. Digital Product &amp; License</h2>
+  <p>
+    <strong>{SITE_CONFIG.PRODUCT_NAME}</strong> is a single downloadable
+    educational PDF ebook. Upon purchase through Gumroad, you are granted a
+    personal, non-exclusive, non-transferable license to read and use the PDF for
+    your own educational reference. You may not resell, redistribute, upload, or
+    republish the ebook without prior written permission.
+  </p>
+
+  <h2>2. Third-Party Checkout</h2>
+  <p>
+    Checkout, payment processing, and digital delivery are handled by{" "}
+    <strong>Gumroad</strong>. Your purchase transaction is subject to Gumroad&apos;s
+    terms of service and applicable payment policies.
+  </p>
+
+  <h2>3. Intellectual Property</h2>
+  <p>
+    All original content, branding, copy, and materials on this site belong to{" "}
+    <strong>{SITE_CONFIG.COPYRIGHT_OWNER}</strong> ({SITE_CONFIG.BRAND_NAME}).
+    All third-party trademarks mentioned belong to their respective owners.
+  </p>
+
+  <h2>4. Governing Law &amp; Operator Details</h2>
+  <ul>
+    <li><strong>Operator / Legal Entity:</strong> {SITE_CONFIG.LEGAL_ENTITY_NAME}</li>
+    <li><strong>Business Address:</strong> {SITE_CONFIG.LEGAL_BUSINESS_ADDRESS}</li>
+    <li><strong>Governing Jurisdiction:</strong> {SITE_CONFIG.LEGAL_GOVERNING_LAW}</li>
+    <li>
+      <strong>Contact Email:</strong>{" "}
+      <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>
+    </li>
+  </ul>
+</LegalLayout>

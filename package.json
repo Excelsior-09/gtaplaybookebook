@@ -1,0 +1,22 @@
+{
+  "name": "gta-6-store",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.3.8",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

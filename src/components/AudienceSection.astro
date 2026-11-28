@@ -1,0 +1,59 @@
+---
+import { AUDIENCE_CARDS } from "../data/storefront";
+import { Sparkles, Rocket, Wrench, Gamepad2 } from "lucide-astro";
+---
+
+<section
+  id="who-this-is-for"
+  aria-labelledby="audience-heading"
+  class="section-ocean border-b border-border/60 py-14 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-cyan">
+        WHO THIS IS FOR
+      </p>
+      <h2
+        id="audience-heading"
+        class="text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl"
+      >
+        BUILT FOR PEOPLE WHO WANT TO THINK BEYOND THE GAME.
+      </h2>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        AUDIENCE_CARDS.map((card) => (
+          <article class="editorial-card rounded-2xl p-6 space-y-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-navy">
+              {card.icon === "sparkles" && (
+                <Sparkles class="h-5 w-5 text-pink" aria-hidden="true" />
+              )}
+              {card.icon === "rocket" && (
+                <Rocket class="h-5 w-5 text-cyan" aria-hidden="true" />
+              )}
+              {card.icon === "wrench" && (
+                <Wrench class="h-5 w-5 text-gold" aria-hidden="true" />
+              )}
+              {card.icon === "gamepad" && (
+                <Gamepad2 class="h-5 w-5 text-sunset" aria-hidden="true" />
+              )}
+            </div>
+            <h3 class="text-lg font-extrabold text-offwhite">{card.title}</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-coolgray">
+              {card.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mx-auto mt-8 max-w-3xl rounded-xl border border-border bg-card/80 px-5 py-4 text-center">
+      <p class="text-sm sm:text-base leading-relaxed text-offwhite/90">
+        You do not need to be a professional gamer to explore these business models.
+        You need curiosity, useful skills, willingness to learn and the ability to
+        execute.
+      </p>
+    </div>
+  </div>
+</section>

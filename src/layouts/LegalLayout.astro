@@ -1,0 +1,48 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { ArrowLeft } from "lucide-astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+}
+
+const { title, description, path, heading } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <AnnouncementBar />
+  <Header />
+  <main id="main-content" class="flex-1 section-ocean py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:text-cyan-hover mb-6"
+      >
+        <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+        Back to Storefront
+      </a>
+
+      <article class="rounded-2xl border border-border bg-card p-6 sm:p-10 space-y-6">
+        <header class="border-b border-border pb-5">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-offwhite">
+            {heading}
+          </h1>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-gold">
+            MISSION: MONETIZE — Legal &amp; Policy Information
+          </p>
+        </header>
+
+        <div class="space-y-5 text-sm sm:text-base leading-relaxed text-coolgray [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-offwhite [&_h2]:pt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_a]:text-cyan [&_a]:underline [&_strong]:text-offwhite">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { SITE_CONFIG } from "../config/site";
+---
+
+<section
+  id="the-playbook"
+  aria-labelledby="intro-heading"
+  class="section-navy border-b border-border/60 py-14 sm:py-20"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Image Column (Img02) -->
+      <div class="order-2 lg:order-1 lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-xl">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="/assets/img02-720.webp"
+              type="image/webp"
+            />
+            <img
+              src="/assets/img02-1280.webp"
+              alt="THE GTA 6 MONEY PLAYBOOK digital ebook and tablet edition showcasing 7 business models and a 30-day execution system"
+              width="1280"
+              height="714"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto rounded-xl object-contain"
+            />
+          </picture>
+        </div>
+      </div>
+
+      <!-- Copy Column -->
+      <div class="order-1 lg:order-2 lg:col-span-6 space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+          THE OPPORTUNITY
+        </p>
+        <h2
+          id="intro-heading"
+          class="text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl"
+        >
+          A GAME CAN BE ENTERTAINMENT. THE ECOSYSTEM CAN BE AN OPPORTUNITY.
+        </h2>
+
+        <p class="text-base sm:text-lg leading-relaxed text-coolgray">
+          The gaming economy extends far beyond gameplay. Around every major release,
+          creators build audiences, freelancers provide specialized services,
+          entrepreneurs develop digital products, and communities create demand for
+          useful solutions.
+        </p>
+
+        <p class="text-base sm:text-lg leading-relaxed text-coolgray">
+          <strong class="text-offwhite font-semibold">{SITE_CONFIG.PRODUCT_NAME}</strong>{" "}
+          is an independent educational guide for people interested in exploring business
+          opportunities around gaming audiences, creator services and digital
+          entrepreneurship—helping you investigate and approach these models
+          responsibly.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+          <div class="rounded-xl border border-border bg-card/80 px-3.5 py-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-cyan">Creators</p>
+            <p class="mt-1 text-xs text-coolgray">Build focused audiences</p>
+          </div>
+          <div class="rounded-xl border border-border bg-card/80 px-3.5 py-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gold">Freelancers</p>
+            <p class="mt-1 text-xs text-coolgray">Provide creator services</p>
+          </div>
+          <div class="rounded-xl border border-border bg-card/80 px-3.5 py-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-pink">Builders</p>
+            <p class="mt-1 text-xs text-coolgray">Develop digital tools</p>
+          </div>
+          <div class="rounded-xl border border-border bg-card/80 px-3.5 py-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-sunset">Communities</p>
+            <p class="mt-1 text-xs text-coolgray">Solve real demand</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

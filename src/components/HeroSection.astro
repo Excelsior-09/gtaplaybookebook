@@ -1,0 +1,126 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import PurchaseButton from "./PurchaseButton.astro";
+import { ShieldCheck, FileText, ChevronDown } from "lucide-astro";
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="hero-backdrop relative overflow-hidden border-b border-border/60"
+>
+  <!-- Subtle cinematic coastal skyline & palm silhouette horizon -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-48 opacity-[0.07] select-none"
+  >
+    <svg
+      viewBox="0 0 1440 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-full w-full object-cover"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 220V165H70V125H115V165H170V95H225V165H285V115H330V165H430V140H485V165H610V110H675V165H790V135H845V165H980V90H1045V165H1140V120H1195V165H1310V105H1370V165H1440V220H0Z"
+        fill="#36C9D8"
+      />
+    </svg>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Column: Copy & Primary Conversion -->
+      <div class="lg:col-span-6 space-y-5">
+        <p class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-card/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold">
+          THE GAMING CREATOR ECONOMY IS BIGGER THAN PLAYING.
+        </p>
+
+        <h1
+          id="hero-heading"
+          class="text-3xl font-extrabold leading-[1.12] tracking-tight text-offwhite sm:text-4xl lg:text-[2.85rem]"
+        >
+          DON&apos;T JUST PLAY THE GAME.{" "}
+          <span class="text-cyan">BUILD A BUSINESS</span> AROUND THE OPPORTUNITY.
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed text-coolgray max-w-xl">
+          Explore seven business models around the GTA 6 gaming ecosystem and learn
+          how to turn creativity, useful skills and audience demand into practical
+          digital business opportunities.
+        </p>
+
+        <!-- Product Identity & Price Card -->
+        <div class="rounded-2xl border border-border bg-card/85 p-4 sm:p-5 backdrop-blur-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p class="text-sm font-extrabold uppercase tracking-wide text-offwhite">
+                {SITE_CONFIG.PRODUCT_NAME}
+              </p>
+              <p class="text-sm text-coolgray">
+                {SITE_CONFIG.PRODUCT_SUBTITLE}
+              </p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-gold">
+                Digital PDF Edition
+              </span>
+              <span class="text-2xl font-extrabold text-offwhite">
+                {SITE_CONFIG.PRODUCT_PRICE_DISPLAY}
+              </span>
+            </div>
+          </div>
+          <p class="mt-2.5 border-t border-border/80 pt-2.5 text-sm font-semibold text-cyan">
+            {SITE_CONFIG.PRODUCT_VALUE_PROP}
+          </p>
+        </div>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <PurchaseButton label="GET THE PLAYBOOK" size="lg" />
+          <a
+            href="#whats-inside"
+            class="btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 sm:py-4 text-base min-h-[52px]"
+          >
+            <span>EXPLORE WHAT&apos;S INSIDE</span>
+            <ChevronDown class="h-4 w-4 text-cyan" aria-hidden="true" />
+          </a>
+        </div>
+
+        <!-- Reassurance Line -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-coolgray">
+          <span class="inline-flex items-center gap-1.5">
+            <FileText class="h-4 w-4 text-cyan shrink-0" aria-hidden="true" />
+            Instant Digital PDF Download
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <ShieldCheck class="h-4 w-4 text-success shrink-0" aria-hidden="true" />
+            Secure Checkout via Gumroad
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column: Hero Product Visual (Img01) -->
+      <div class="lg:col-span-6">
+        <div class="relative overflow-hidden rounded-2xl border border-border bg-navy/90 p-2 shadow-2xl">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="/assets/img01-800.webp"
+              type="image/webp"
+            />
+            <img
+              src="/assets/img01-1400.webp"
+              alt="THE GTA 6 MONEY PLAYBOOK — The Complete Creator & Business Toolkit digital PDF ebook displayed on laptop, tablet, and smartphone"
+              width="1400"
+              height="781"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto rounded-xl object-contain"
+            />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

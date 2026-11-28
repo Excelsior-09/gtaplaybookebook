@@ -1,0 +1,89 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import PurchaseButton from "./PurchaseButton.astro";
+import { ShieldCheck, FileText } from "lucide-astro";
+---
+
+<section
+  id="final-cta"
+  aria-labelledby="final-cta-heading"
+  class="section-ocean relative overflow-hidden border-b border-border/60 py-16 sm:py-24"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-gold/30 bg-gradient-to-br from-card via-navy to-ocean p-6 sm:p-10 lg:p-12 shadow-2xl">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+            START WITH STRUCTURE
+          </p>
+          <h2
+            id="final-cta-heading"
+            class="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.65rem]"
+          >
+            YOUR NEXT MOVE STARTS HERE.
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed text-coolgray max-w-xl">
+            Seven business models. One practical framework. A new way to think about
+            opportunities around the gaming creator economy.
+          </p>
+
+          <div class="rounded-2xl border border-border bg-ocean/80 p-4 sm:p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p class="text-base sm:text-lg font-extrabold text-offwhite">
+                  {SITE_CONFIG.PRODUCT_NAME}
+                </p>
+                <p class="text-sm text-coolgray">
+                  {SITE_CONFIG.PRODUCT_SUBTITLE}
+                </p>
+              </div>
+              <span class="text-2xl sm:text-3xl font-extrabold text-gold">
+                {SITE_CONFIG.PRODUCT_PRICE_DISPLAY}
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <PurchaseButton label="GET INSTANT ACCESS" size="lg" fullWidth={true} />
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-coolgray sm:justify-start">
+              <span class="inline-flex items-center gap-1.5">
+                <ShieldCheck class="h-4 w-4 text-success shrink-0" aria-hidden="true" />
+                Secure checkout via Gumroad
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <FileText class="h-4 w-4 text-cyan shrink-0" aria-hidden="true" />
+                Digital PDF download
+              </span>
+            </div>
+            <p class="text-center sm:text-left text-xs font-semibold uppercase tracking-widest text-gold/90 pt-1">
+              Learn. Create. Build Your Business.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Product Image (img05) -->
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-border bg-ocean p-2 shadow-xl">
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcset="/assets/img05-600.webp"
+                type="image/webp"
+              />
+              <img
+                src="/assets/img05-1024.webp"
+                alt="THE GTA 6 MONEY PLAYBOOK digital PDF edition cover and tablet preview"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto rounded-xl object-contain"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
