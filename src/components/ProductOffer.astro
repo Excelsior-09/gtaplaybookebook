@@ -2,7 +2,7 @@
 import { SITE_CONFIG } from "../config/site";
 import { DELIVERABLES } from "../data/storefront";
 import PurchaseButton from "./PurchaseButton.astro";
-import { Check, FileText, Download, Ban } from "lucide-astro";
+import { Check, FileText, Download, Ban, ShieldCheck } from "lucide-astro";
 ---
 
 <section
@@ -99,8 +99,27 @@ import { Check, FileText, Download, Ban } from "lucide-astro";
             </div>
           </div>
 
-          <div class="pt-1">
+          <div class="pt-1 space-y-3">
             <PurchaseButton label="GET THE PLAYBOOK" size="lg" fullWidth={true} />
+
+            <!-- 7-Day Money-Back Guarantee Badge -->
+            <div class="flex items-start gap-2.5 rounded-xl border border-cyan/25 bg-cyan/8 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed text-offwhite/90">
+              <ShieldCheck class="mt-0.5 h-4 w-4 text-cyan shrink-0" aria-hidden="true" />
+              <p>
+                <strong class="font-bold text-offwhite">
+                  {SITE_CONFIG.REFUND_WINDOW_DAYS}-Day Money-Back Guarantee
+                </strong>{" "}
+                — Not what you expected? Email{" "}
+                <a
+                  href={`mailto:${SITE_CONFIG.REFUND_SUPPORT_EMAIL}`}
+                  class="text-cyan underline hover:text-cyan-hover"
+                >
+                  {SITE_CONFIG.REFUND_SUPPORT_EMAIL}
+                </a>{" "}
+                within {SITE_CONFIG.REFUND_WINDOW_DAYS} days of purchase for a full
+                refund, no questions asked.
+              </p>
+            </div>
           </div>
         </div>
       </div>

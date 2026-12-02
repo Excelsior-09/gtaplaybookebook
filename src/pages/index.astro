@@ -3,11 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AnnouncementBar from "../components/AnnouncementBar.astro";
 import Header from "../components/Header.astro";
 import HeroSection from "../components/HeroSection.astro";
+import WhyWeBuiltThis from "../components/WhyWeBuiltThis.astro";
 import ProductIntroduction from "../components/ProductIntroduction.astro";
 import BusinessModels from "../components/BusinessModels.astro";
 import EbookPreview from "../components/EbookPreview.astro";
 import AudienceSection from "../components/AudienceSection.astro";
 import ExecutionRoadmap from "../components/ExecutionRoadmap.astro";
+import RealPdfPreview from "../components/RealPdfPreview.astro";
 import ProductOffer from "../components/ProductOffer.astro";
 import WhyPlaybook from "../components/WhyPlaybook.astro";
 import FAQ from "../components/FAQ.astro";
@@ -33,11 +35,13 @@ const jsonLd = [buildProductJsonLd(), buildFaqJsonLd()];
   <Header />
   <main id="main-content" class="flex-1">
     <HeroSection />
+    <WhyWeBuiltThis />
     <ProductIntroduction />
     <BusinessModels />
     <EbookPreview />
     <AudienceSection />
     <ExecutionRoadmap />
+    <RealPdfPreview />
     <ProductOffer />
     <WhyPlaybook />
     <FAQ />

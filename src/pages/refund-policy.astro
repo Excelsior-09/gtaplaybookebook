@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "../config/site";
 
 <LegalLayout
   title={`Refund Policy | ${SITE_CONFIG.BRAND_NAME}`}
-  description={`Refund Policy information for ${SITE_CONFIG.PRODUCT_NAME}.`}
+  description={`7-Day Money-Back Guarantee and Refund Policy for ${SITE_CONFIG.PRODUCT_NAME}.`}
   path="/refund-policy"
   heading="Refund Policy"
 >
@@ -14,21 +14,30 @@ import { SITE_CONFIG } from "../config/site";
     immediately after purchase through Gumroad.
   </p>
 
-  <h2>1. Policy Status (Confirm Before Launch)</h2>
+  <h2>1. {SITE_CONFIG.REFUND_WINDOW_DAYS}-Day Money-Back Guarantee</h2>
   <p>
-    <strong>{SITE_CONFIG.LEGAL_REFUND_POLICY_NOTE}</strong>
+    We offer a{" "}
+    <strong>{SITE_CONFIG.REFUND_WINDOW_DAYS}-day money-back guarantee</strong>.
+    If the Playbook is not what you expected, email{" "}
+    <a href={`mailto:${SITE_CONFIG.REFUND_SUPPORT_EMAIL}`}>
+      {SITE_CONFIG.REFUND_SUPPORT_EMAIL}
+    </a>{" "}
+    within {SITE_CONFIG.REFUND_WINDOW_DAYS} days of your purchase and we will
+    issue a full refund, no questions asked.
   </p>
   <p>
-    Before launching paid traffic, ensure this section matches the exact refund
-    terms configured in your Gumroad product settings.
+    Please include the email address used at checkout or your Gumroad receipt
+    number so we can locate your order and process your refund promptly.
   </p>
 
   <h2>2. Download or Checkout Issues</h2>
   <p>
     If you experience a technical issue with your checkout or digital PDF
-    download, please refer to your Gumroad purchase receipt and Gumroad&apos;s
-    support options, or contact us at{" "}
-    <a href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}>{SITE_CONFIG.CONTACT_EMAIL}</a>{" "}
-    with your receipt details.
+    download, you can also use the support options in your Gumroad purchase
+    receipt or email us at{" "}
+    <a href={`mailto:${SITE_CONFIG.REFUND_SUPPORT_EMAIL}`}>
+      {SITE_CONFIG.REFUND_SUPPORT_EMAIL}
+    </a>
+    .
   </p>
 </LegalLayout>

@@ -277,8 +277,97 @@ export const FAQ_ITEMS: FAQItem[] = [
       "Yes. The ebook is provided as a PDF that can be opened on compatible smartphones, tablets, laptops and desktop computers.",
   },
   {
+    question: "What if I'm not satisfied with the Playbook?",
+    answer:
+      "We offer a 7-day money-back guarantee. If it's not what you expected, email admin@toumitrading.org within 7 days of purchase and we'll issue a full refund, no questions asked.",
+  },
+  {
     question: "What if I have a purchase or download problem?",
     answer:
       "Customers should use the purchase receipt and Gumroad support options to resolve checkout or download issues.",
+  },
+];
+
+export interface PdfPreviewPage {
+  src: string;
+  width: number;
+  height: number;
+  label: string;
+  caption: string;
+  alt: string;
+}
+
+export const PDF_PREVIEW_PAGES: PdfPreviewPage[] = [
+  {
+    src: "/assets/pdf-preview-1.webp",
+    width: 490,
+    height: 696,
+    label: "Page 5 · Table of Contents",
+    caption: "Full 17-chapter structure across Parts I, II, and III",
+    alt: "Actual Table of Contents page from THE GTA 6 MONEY PLAYBOOK PDF showing Parts I, II, and III and Chapters 1 to 17",
+  },
+  {
+    src: "/assets/pdf-preview-2.webp",
+    width: 492,
+    height: 700,
+    label: "Page 11 · Chapter 1 Excerpt",
+    caption: "Value chain breakdown: Publisher, Players, Creators, Communities & Service Providers",
+    alt: "Actual Page 11 from THE GTA 6 MONEY PLAYBOOK PDF explaining adjacent-market entrepreneurship and Figure 1.1 value chain",
+  },
+  {
+    src: "/assets/pdf-preview-3.webp",
+    width: 495,
+    height: 695,
+    label: "Page 21 · Chapter 3 Excerpt",
+    caption: "Model comparison matrix & four business model families (Figure 3.1)",
+    alt: "Actual Page 21 from THE GTA 6 MONEY PLAYBOOK PDF showing What the matrix tells you and Figure 3.1 One map of the seven models",
+  },
+  {
+    src: "/assets/pdf-preview-4.webp",
+    width: 492,
+    height: 701,
+    label: "Page 26 · Chapter 4 Excerpt",
+    caption: "Self-assessment decision filter: Step 3 test table & hypothetical scenario",
+    alt: "Actual Page 26 from THE GTA 6 MONEY PLAYBOOK PDF showing Step 3 Test the bar for each remaining model and Pro Tip",
+  },
+];
+
+export interface PdfTocPart {
+  part: string;
+  chapters: string[];
+}
+
+export const PDF_REAL_TOC: PdfTocPart[] = [
+  {
+    part: "PART I: THE POST-LAUNCH OPPORTUNITY",
+    chapters: [
+      "1. The Business Ecosystem Around GTA 6",
+      "2. How the Gaming Creator Economy Actually Works",
+      "3. The Seven Business Models Compared",
+      "4. Self-Assessment: Choosing Your Model",
+    ],
+  },
+  {
+    part: "PART II: THE SEVEN BUSINESS MODELS",
+    chapters: [
+      "5. Model 1: Short-Form Content Creation and Clipping",
+      "6. Model 2: Coaching, Walkthroughs and Player Education",
+      "7. Model 3: Responsible Security Research (Specialist Pathway)",
+      "8. Model 4: Digital Products, Trackers and Creator Templates",
+      "9. Model 5: Gaming Affiliate Marketing and Gear Recommendations",
+      "10. Model 6: Freelance Services for Gaming Creators",
+      "11. Model 7: Community Management and Events",
+    ],
+  },
+  {
+    part: "PART III: BUILDING AND LAUNCHING YOUR MICRO-BUSINESS",
+    chapters: [
+      "12. Audience Research and Validating Demand Before Spending Money",
+      "13. Crafting Your Minimum Viable Offer (MVO)",
+      "14. Positioning, Brand Identity and Proof-of-Work Portfolios",
+      "15. Customer Acquisition and Content Distribution Systems",
+      "16. Pricing, Delivery and Client Experience",
+      "17. Tracking Metrics and Iterative Improvement",
+    ],
   },
 ];

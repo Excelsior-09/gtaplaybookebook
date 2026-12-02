@@ -43,6 +43,8 @@ export const SITE_CONFIG = {
 
   // Contact & Copyright
   CONTACT_EMAIL: "zeraouiianass@gmail.com",
+  REFUND_SUPPORT_EMAIL: "admin@toumitrading.org",
+  REFUND_WINDOW_DAYS: 7,
   COPYRIGHT_YEAR: "2026",
   COPYRIGHT_OWNER: "Ziraoui Anas",
 
@@ -51,5 +53,5 @@ export const SITE_CONFIG = {
   LEGAL_BUSINESS_ADDRESS: "[REGISTERED BUSINESS ADDRESS — CONFIRM BEFORE LAUNCH]",
   LEGAL_GOVERNING_LAW: "[GOVERNING JURISDICTION — CONFIRM BEFORE LAUNCH]",
   LEGAL_REFUND_POLICY_NOTE:
-    "[REFUND POLICY TERMS — CONFIRM WITH GUMROAD SETTINGS BEFORE LAUNCH]",
+    "7-Day Money-Back Guarantee — Email admin@toumitrading.org within 7 days of purchase for a full refund, no questions asked.",
 } as const;
